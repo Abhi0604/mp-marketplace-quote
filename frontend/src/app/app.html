@@ -1,0 +1,79 @@
+<main>
+  <h1>Instant CNC Quote</h1>
+  <p>Configure your part and compare delivery options.</p>
+
+  <form [formGroup]="form">
+    <label>
+      Material
+      <select formControlName="material">
+        <option value="">Select material</option>
+        @for (material of materials; track material.code) {
+          <option [value]="material.code">{{ material.name }}</option>
+        }
+      </select>
+    </label>
+
+    <div class="fields">
+      <label>
+        Length (mm)
+        <input type="number" formControlName="length">
+      </label>
+      <label>
+        Width (mm)
+        <input type="number" formControlName="width">
+      </label>
+      <label>
+        Height (mm)
+        <input type="number" formControlName="height">
+      </label>
+      <label>
+        Quantity
+        <input type="number" formControlName="quantity">
+      </label>
+    </div>
+
+    @if (form.invalid) {
+      <p class="error">
+        Enter positive dimensions within 400 × 400 × 150 mm
+        and a whole-number quantity of at least 1.
+      </p>
+    }
+  </form>
+
+  @if (loading) {
+    <p>Calculating quote...</p>
+  }
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  <section class="quotes">
+    @for (option of ['economy', 'standard', 'expedited']; track option) {
+      @if (quotes[option]; as quote) {
+        <button
+          type="button"
+          class="card"
+          [class.selected]="selected === option"
+          (click)="selected = option">
+          <strong>{{ option | titlecase }}</strong>
+          <span class="price">{{ quote.total | currency:'USD' }}</span>
+          <span>{{ quote.unitPrice | currency:'USD' }} per part</span>
+          <span>Delivery: {{ deliveryDate(quote.deliveryDays) }}</span>
+        </button>
+      }
+    }
+  </section>
+
+  @if (selectedQuote; as quote) {
+    <section class="breakdown">
+      <h2>Price breakdown</h2>
+      <p>Volume: {{ quote.breakdown['volumeCm3'] }} cm³</p>
+      <p>Parts cost: {{ quote.breakdown['partsCost'] | currency:'USD' }}</p>
+      <p>Discount: -{{ quote.breakdown['discount'] | currency:'USD' }}</p>
+      <p>Setup fee: {{ quote.breakdown['setupFee'] | currency:'USD' }}</p>
+      <p>Lead-time multiplier: ×{{ quote.breakdown['leadTimeMultiplier'] }}</p>
+      <strong>Total: {{ quote.total | currency:'USD' }}</strong>
+    </section>
+  }
+</main>

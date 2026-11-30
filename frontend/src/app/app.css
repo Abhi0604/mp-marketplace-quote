@@ -1,0 +1,74 @@
+:host {
+  display: block;
+  font-family: Arial, sans-serif;
+  color: #172033;
+}
+
+main {
+  max-width: 950px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+form, .breakdown {
+  background: #f4f6f9;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.fields, .quotes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input, select {
+  padding: 10px;
+  border: 1px solid #bcc5d2;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.quotes {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  text-align: left;
+  background: white;
+  border: 2px solid #d5dce5;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.card.selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.price {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.error {
+  color: #b91c1c;
+}
+
+@media (max-width: 600px) {
+  .fields, .quotes {
+    grid-template-columns: 1fr;
+  }
+}
